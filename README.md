@@ -2,6 +2,20 @@
 
 Static portfolio site for Dhatri N Prasad, built from the Figma file with React 19, TypeScript, Vite and React Router. No backend; deploys to Vercel as a static site.
 
+## 🚀 Quick Deploy to Vercel
+
+**One-Click Deploy:**
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/rishabhGit24/dhatri-portfolio)
+
+**Or via Vercel Dashboard:**
+
+1. Go to [vercel.com/new](https://vercel.com/new)
+2. Import this repository: `https://github.com/rishabhGit24/dhatri-portfolio`
+3. Click "Deploy" - Vercel auto-detects everything!
+
+The `vercel.json` is pre-configured for optimal deployment.
+
 ## Quick start
 
 ```bash
