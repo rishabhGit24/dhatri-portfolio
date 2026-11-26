@@ -1,0 +1,97 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-menu);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: var(--c-night);
+  animation: fade-in var(--dur-fade) ease;
+  /* the footer controls on the dark menu use the menu accent */
+  --c-footer-text: var(--c-menu-accent);
+}
+
+.canvas,
+.footer {
+  width: 100%;
+  max-width: calc(1440 * var(--u));
+  margin-inline: auto;
+}
+
+.canvas {
+  position: relative;
+  flex: 1;
+  min-height: calc(1180 * var(--u));
+}
+
+.logo,
+.close {
+  display: block;
+  color: var(--c-menu-accent);
+}
+
+.close {
+  transition: transform 200ms var(--ease-pop);
+}
+
+.close:hover,
+.close:focus-visible {
+  transform: rotate(8deg) scale(1.06);
+}
+
+.columns {
+  position: absolute;
+  top: calc(355 * var(--u));
+  left: calc(108 * var(--u));
+  display: grid;
+  grid-template-columns: calc(745 * var(--u)) auto;
+}
+
+.kicker {
+  margin: 0 0 calc(42 * var(--u)) calc(4 * var(--u));
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: calc(34 * var(--u));
+  color: #fff;
+}
+
+.list {
+  display: grid;
+  gap: calc(8 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: calc(72 * var(--u));
+  line-height: 1.15;
+  color: #fff;
+  text-decoration: none;
+  transition:
+    transform 220ms var(--ease-pop),
+    color 200ms ease;
+}
+
+.link:hover,
+.link:focus-visible {
+  transform: translateX(calc(10 * var(--u))) rotate(-1.5deg);
+  color: var(--c-menu-accent);
+}
+
+.underline {
+  position: absolute;
+  left: 0;
+  bottom: calc(-6 * var(--u));
+  width: 100%;
+  height: calc(18 * var(--u));
+  color: #fff;
+}
+
+.footer {
+  padding-bottom: calc(40 * var(--u));
+}

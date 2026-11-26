@@ -1,0 +1,27 @@
+.download {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.iconLink {
+  display: grid;
+  place-items: center;
+  width: calc(56 * var(--u));
+  height: calc(56 * var(--u));
+  color: var(--c-ink-soft);
+}
+
+.icon {
+  width: calc(44 * var(--u));
+  height: calc(44 * var(--u));
+}
+
+.label {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(24 * var(--u));
+  line-height: calc(24 * var(--u));
+  white-space: nowrap;
+  color: #000;
+}

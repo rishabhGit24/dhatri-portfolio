@@ -1,0 +1,81 @@
+.title {
+  z-index: 2;
+  color: var(--c-bubble);
+}
+
+.kid {
+  position: absolute;
+  z-index: 1;
+}
+
+.lid {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* Two quick blinks each time the pointer arrives. */
+.kid:hover ~ .lid {
+  animation: blink-twice 900ms linear both;
+}
+
+@keyframes blink-twice {
+  0%, 8% { opacity: 0; }
+  10%, 24% { opacity: 1; }
+  26%, 40% { opacity: 0; }
+  42%, 56% { opacity: 1; }
+  58%, 100% { opacity: 0; }
+}
+
+/* Opaque crops on the white card: multiply hides their white box. */
+.play {
+  position: absolute;
+  z-index: 1;
+}
+
+.play img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: multiply;
+  user-select: none;
+}
+
+.trampoline img {
+  transform-origin: 50% 100%;
+}
+
+.trampoline:hover img {
+  animation: trampoline-bounce 900ms cubic-bezier(0.3, 0.7, 0.4, 1) both;
+}
+
+/* Pressed down, springs back past rest, settles. */
+@keyframes trampoline-bounce {
+  0% { transform: scale(1, 1); }
+  22% { transform: scale(1.012, 0.955); }
+  48% { transform: scale(0.996, 1.018); }
+  70% { transform: scale(1.003, 0.993); }
+  100% { transform: scale(1, 1); }
+}
+
+.butterfly img {
+  transform-origin: 50% 60%;
+}
+
+.butterfly:hover img {
+  animation: flap-twice 700ms ease-in-out both;
+}
+
+@keyframes flap-twice {
+  0%, 50%, 100% { transform: scaleX(1); }
+  25%, 75% { transform: scaleX(0.72); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kid:hover ~ .lid,
+  .trampoline:hover img,
+  .butterfly:hover img {
+    animation: none;
+  }
+}

@@ -1,0 +1,29 @@
+.label {
+  position: absolute;
+  z-index: 5;
+  padding: calc(2 * var(--u)) calc(12 * var(--u)) calc(4 * var(--u));
+  font-family: var(--font-hand);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--c-ink);
+  /* slightly uneven, hand-cut edges */
+  clip-path: polygon(0 6%, 3% 0, 97% 4%, 100% 0, 99% 94%, 96% 100%, 2% 97%, 0 100%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-fade) ease;
+}
+
+:global(.label-host):hover > .label,
+:global(.label-host):focus-visible > .label,
+:global(.label-host):focus-within > .label,
+.label[data-show='true'] {
+  opacity: 1;
+}
+
+/* A host can silence its label even while hovered/focused (e.g. "ring me up" after 3 s). */
+:global(.label-host)[data-quiet] > .label {
+  opacity: 0;
+}

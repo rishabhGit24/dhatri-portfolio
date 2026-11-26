@@ -1,0 +1,46 @@
+.tile {
+  position: relative;
+  display: block;
+  text-decoration: none;
+}
+
+.frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.tile:hover .frame,
+.tile:focus-visible .frame {
+  transform: translateY(var(--lift-y)) scale(var(--lift-scale));
+  box-shadow: var(--lift-shadow);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+}
+
+.dim {
+  position: absolute;
+  inset: 0;
+  background: rgb(60 60 60 / 0.42);
+  mix-blend-mode: saturation;
+  opacity: 0;
+  transition: opacity var(--dur-fade) ease;
+}
+
+.dim::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(40 40 40 / 0.18);
+}
+
+.tile:hover .dim,
+.tile:focus-visible .dim {
+  opacity: 1;
+}

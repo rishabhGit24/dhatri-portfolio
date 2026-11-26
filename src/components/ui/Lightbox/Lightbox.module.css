@@ -1,0 +1,34 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-lightbox);
+  display: grid;
+  /* Tall images scroll; short ones stay centred. */
+  align-items: safe center;
+  justify-items: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(48px, 6vw, 96px) clamp(16px, 4vw, 64px);
+  background: rgb(20 14 12 / 0.92);
+  animation: fade-in var(--dur-fade) ease;
+}
+
+.image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.5);
+}
+
+.close {
+  position: fixed;
+  top: clamp(14px, 2.5vw, 36px);
+  right: clamp(14px, 2.5vw, 36px);
+  width: clamp(34px, 3.4vw, 52px);
+  color: var(--c-bubble);
+}
+
+.close svg {
+  width: 100%;
+  height: auto;
+}

@@ -1,0 +1,51 @@
+.map {
+  touch-action: manipulation;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  pointer-events: none;
+  transition:
+    transform 320ms var(--ease-pop),
+    filter 280ms ease,
+    opacity 280ms ease;
+}
+
+.layer[data-state='raised'] {
+  z-index: 2;
+  transform: scale(1.045);
+  filter: drop-shadow(0 calc(10 * var(--u)) calc(18 * var(--u)) rgb(0 0 0 / 0.45));
+}
+
+.layer[data-state='dimmed'] {
+  filter: grayscale(1) brightness(0.7);
+  opacity: 0.45;
+}
+
+/* keep the stacking order: outer < middle < inner, raised ring on top */
+.layer[data-ring='middle'] {
+  z-index: 1;
+}
+.layer[data-ring='inner'] {
+  z-index: 1;
+}
+.layer[data-ring='inner'][data-state='raised'],
+.layer[data-ring='middle'][data-state='raised'] {
+  z-index: 3;
+}
+
+.keyboard {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layer {
+    transition: none;
+  }
+}

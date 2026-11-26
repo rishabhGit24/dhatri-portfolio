@@ -1,0 +1,78 @@
+/*
+ * Design tokens.
+ *
+ * Layout unit: every size is written in Figma design pixels (frames are 1440 wide)
+ * multiplied by --u, the rendered size of one design pixel. useDesignScale() keeps
+ * --u in sync with the viewport, so the whole site scales proportionally.
+ *   e.g. width: calc(282 * var(--u));
+ */
+:root {
+  --u: max(min(calc(100vw / 1440), 0.7px), calc(100vw * 2 / 3 / 1440));
+
+  /* Neutrals */
+  --c-ink: #000000;
+  --c-ink-soft: #231f20;
+  --c-card: #ffffff;
+  --c-skeleton: #e9e5e4;
+  --c-skeleton-shine: #f4f1f0;
+  --c-night: #2f2723; /* menu + now playing background */
+  --c-paper: #fdf6ed; /* now playing card */
+
+  /* Typography */
+  --font-body: 'Satoshi', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hand: 'Gaegu', 'Comic Sans MS', cursive;
+
+  /* Card */
+  --card-border: calc(6 * var(--u));
+  --card-radius: calc(91 * var(--u));
+
+  /* Motion (shared animation variables, see motion.css) */
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fade: 220ms;
+  --dur-lift: 260ms;
+  --lift-y: calc(-10 * var(--u));
+  --lift-scale: 1.04;
+  --lift-shadow: 0 calc(14 * var(--u)) calc(28 * var(--u)) rgb(0 0 0 / 0.28);
+  --wiggle-angle: 4deg;
+  --wiggle-duration: 600ms;
+
+  /* Layers */
+  --z-header: 50;
+  --z-footer: 60;
+  --z-menu: 100;
+  --z-lightbox: 200;
+  --z-cursor: 1000;
+}
+
+/* Themes — sampled from the Figma exports (sRGB). Moss is the default. */
+:root,
+[data-theme='moss'] {
+  --c-bg: #a6b100;
+  --c-logo: #312722;
+  --c-bubble: #fff6ec;
+  --c-picker: #f6f4ed;
+  --c-footer-text: #fff9dc;
+  --c-heading: #231f20;
+  --c-menu-accent: #a6b100;
+}
+
+[data-theme='jam'] {
+  --c-bg: #97163d;
+  --c-logo: #f4b6b9;
+  --c-bubble: #f4b6b9;
+  --c-picker: #f4b6b9;
+  --c-footer-text: #f4b6b9;
+  --c-heading: #f4b6b9;
+  --c-menu-accent: #f4b6b9;
+}
+
+[data-theme='grape'] {
+  --c-bg: #9e4867;
+  --c-logo: #f4b6b9;
+  --c-bubble: #f4b6b9;
+  --c-picker: #f4b6b9;
+  --c-footer-text: #f4b6b9;
+  --c-heading: #f4b6b9;
+  --c-menu-accent: #f4b6b9;
+}

@@ -1,0 +1,22 @@
+.card {
+  position: relative;
+  margin-inline: auto;
+  border-radius: var(--card-radius);
+  background: var(--c-card);
+  overflow: clip;
+}
+
+/* Outline drawn on top of the content (the footer tab sits above it, as in the design). */
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: var(--card-border) solid var(--c-ink);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.card[data-inset] {
+  padding: var(--card-border);
+}

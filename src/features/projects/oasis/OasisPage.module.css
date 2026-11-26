@@ -1,0 +1,112 @@
+.stage {
+  position: relative;
+  width: calc(1440 * var(--u));
+}
+
+.board {
+  position: absolute;
+}
+
+/* Title sticker */
+.sticker {
+  pointer-events: none;
+}
+
+.stickerFill {
+  position: absolute;
+  inset: 0;
+  background: var(--c-bubble);
+  -webkit-mask: var(--mask) center / 100% 100% no-repeat;
+  mask: var(--mask) center / 100% 100% no-repeat;
+  transition: background-color 300ms ease;
+}
+
+.stickerInk {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Icon hover targets (labels come from the shared HoverLabel) */
+.icon {
+  position: absolute;
+  display: block;
+  border-radius: calc(12 * var(--u));
+  outline-offset: calc(4 * var(--u));
+}
+
+/* Brand book link sits over the URL drawn in the artwork */
+.brochure {
+  position: absolute;
+  z-index: 1;
+}
+
+.ovals {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ovals path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 0;
+}
+
+/* Pen on paper: outer oval first, then the second one, in the direction they were drawn. */
+.brochure:hover .ovals path {
+  animation: draw-oval var(--oval-draw, 700ms) cubic-bezier(0.45, 0.05, 0.4, 1) both;
+  animation-delay: calc(var(--i) * var(--oval-draw, 700ms) * 0.92);
+}
+
+@keyframes draw-oval {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brochure:hover .ovals path {
+    animation: none;
+  }
+}
+
+/* The cursor drawing sits above the ovals; multiply hides its white box. */
+.pointer {
+  position: absolute;
+  z-index: 1;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.link {
+  position: absolute;
+  display: block;
+  border-radius: calc(10 * var(--u));
+  transition: background-color var(--dur-fade) ease;
+}
+
+.link:hover,
+.link:focus-visible {
+  background: rgb(166 177 0 / 0.16);
+}
+
+/* Footer tab over the closing hill: credit text in cream for contrast. In this frame the
+   tab is rounded on every corner (it floats on the hill rather than closing the card). */
+.footer {
+  position: absolute;
+  --c-ink-soft: #fff9dc;
+}
+
+.footer footer > div:first-child {
+  border-radius: calc(24 * var(--u));
+}

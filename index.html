@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-theme="moss" data-custom-cursor="on">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="deeeee. — the portfolio of Dhatri N Prasad: branding, illustration, advertising and experimental work." />
+    <meta name="theme-color" content="#a6b100" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>deeeee.</title>
+    <script>
+      // Apply the saved theme before first paint to avoid a colour flash.
+      try {
+        var t = localStorage.getItem('deeeee:theme');
+        if (t === 'grape' || t === 'jam' || t === 'moss') document.documentElement.dataset.theme = t;
+        if (localStorage.getItem('deeeee:custom-cursor') === 'off') document.documentElement.dataset.customCursor = 'off';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

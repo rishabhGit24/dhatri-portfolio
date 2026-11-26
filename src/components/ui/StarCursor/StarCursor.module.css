@@ -1,0 +1,31 @@
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.cursor[data-visible='true'] {
+  opacity: 1;
+}
+
+.pointer {
+  width: 32px;
+  height: auto;
+  translate: -25% -5%;
+  transition:
+    scale 180ms var(--ease-pop),
+    rotate 300ms var(--ease-pop);
+}
+
+.cursor[data-hover='true'] .pointer {
+  scale: 1.1;
+  rotate: -4deg;
+}
+
+.cursor[data-pressed='true'] .pointer {
+  scale: 0.9;
+}

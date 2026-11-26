@@ -1,0 +1,51 @@
+.canvas {
+  position: relative;
+}
+
+.title {
+  margin: 0;
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+}
+
+.pagerLink {
+  display: block;
+  width: calc(76 * var(--u));
+  height: calc(76 * var(--u));
+  border-radius: 50%;
+  color: var(--c-bubble);
+}
+
+.bubble {
+  width: 100%;
+  height: 100%;
+}
+
+.polaroid {
+  margin: 0;
+  background: var(--c-card);
+}
+
+.photoButton {
+  display: block;
+  overflow: hidden;
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 400ms var(--ease-out);
+}
+
+.photoButton:hover .photo,
+.photoButton:focus-visible .photo {
+  transform: scale(1.015);
+}
+
+.caption {
+  display: block;
+}
