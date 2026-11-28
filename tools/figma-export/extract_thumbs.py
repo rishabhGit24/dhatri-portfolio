@@ -4,6 +4,7 @@ Overview tiles are 540x408 design px; files are written at 2x where the source a
 Run from web/:  python tools/figma-export/extract_thumbs.py
 """
 import os
+import sys
 from pathlib import Path
 
 import fitz
@@ -81,4 +82,9 @@ out("memento-mori", pdf_image("illus 2 g.pdf", 16))
 out("people", pdf_image("Experi pho g.pdf", 87), focus=(0.5, 0.55))
 out("dahl", png(SRC / "illus 2 g-10.png", (108, 644, 703, 1536)), focus=(0.5, 0.55))
 out("feed-the-fins", png(SRC / "illus 2 g-14.png", (160, 883, 552, 1150)))
-out("me-twice", png(SRC / "illus 2 g-19.png", (156, 711, 661, 1086)))
+# whole figure, stool included (same fit as the Me, twice tile)
+sys.path.insert(0, str(Path(__file__).parent / "pages"))
+from _png_series import fit_tile  # noqa: E402
+
+fit_tile(24, (116, 639, 743, 1529), (116, 890, 743, 1490), "src/assets/thumbs/me-twice.jpg", TILE, fill="plain")
+print("me-twice")

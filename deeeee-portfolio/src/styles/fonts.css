@@ -1,0 +1,39 @@
+/* Satoshi (Indian Type Foundry, ITF Free Font License) — body copy in the Figma file. */
+@font-face {
+  font-family: 'Satoshi';
+  src: url('@/assets/fonts/satoshi-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('@/assets/fonts/satoshi-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('@/assets/fonts/satoshi-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Gaegu (SIL OFL) — closest web font to the hand lettering; used for hover labels
+   and copy that has no hand-drawn artwork in the design. */
+@font-face {
+  font-family: 'Gaegu';
+  src: url('@/assets/fonts/gaegu-400.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gaegu';
+  src: url('@/assets/fonts/gaegu-700.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

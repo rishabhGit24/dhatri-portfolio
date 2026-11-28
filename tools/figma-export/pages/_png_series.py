@@ -38,3 +38,36 @@ def crop(n: int, rect, out: str, size=None, quality=88):
     path = ROOT / out
     os.makedirs(path.parent, exist_ok=True)
     save(im, str(path), quality)
+
+
+def fit_tile(n: int, art_rect, keep, out: str, size, quality=88, trim=(4, 4), fill="mirror"):
+    """Whole-figure tile: crop the artwork to `keep` (frame px, must fit the figure head to toe) and widen it
+    to the tile's aspect so nothing of the figure is cut off. The added sides either mirror the background
+    (`fill="mirror"`) or repeat each row's plain background colour taken from the right edge (`fill="plain"`)."""
+    import numpy as np
+
+    tw, th = size
+    im = np.asarray(Image.open(frame(n)).convert("RGB").crop(tuple(art_rect))).astype(np.uint8)
+    im = im[:, trim[0] : im.shape[1] - trim[1]]  # drop the anti-aliased card edge
+    ax0 = art_rect[0] + trim[0]
+    y0, y1 = keep[1] - art_rect[1], keep[3] - art_rect[1]
+    band = im[y0:y1]
+    need_w = round(band.shape[0] * tw / th)
+    pad = max(0, need_w - band.shape[1])
+    if pad and fill == "mirror":
+        band = np.pad(band, ((0, 0), (pad // 2, pad - pad // 2), (0, 0)), mode="symmetric")
+    elif pad:
+        from scipy.ndimage import uniform_filter1d
+
+        row = uniform_filter1d(np.median(band[:, -12:], axis=1), 9, axis=0).astype(np.uint8)
+        side = lambda w: np.repeat(row[:, None, :], w, axis=1)
+        band = np.concatenate([side(pad // 2), band, side(pad - pad // 2)], axis=1)
+    else:  # wider than needed: centre on the figure
+        cx = (keep[0] + keep[2]) / 2 - ax0
+        x = int(min(max(cx - need_w / 2, 0), band.shape[1] - need_w))
+        band = band[:, x : x + need_w]
+    tile = Image.fromarray(band).resize(size, Image.LANCZOS)
+    path = ROOT / out
+    os.makedirs(path.parent, exist_ok=True)
+    save(tile, str(path), quality)
+    return tile

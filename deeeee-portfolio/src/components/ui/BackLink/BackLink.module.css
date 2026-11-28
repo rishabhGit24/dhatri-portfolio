@@ -1,0 +1,28 @@
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(28 * var(--u));
+  margin: calc(80 * var(--u)) 0 0 calc(74 * var(--u));
+  height: calc(100 * var(--u));
+}
+
+.button {
+  display: block;
+  width: calc(174 * var(--u));
+  color: var(--c-bubble);
+}
+
+.bubble {
+  width: 100%;
+  height: auto;
+  --wiggle-angle: 3deg;
+}
+
+.label {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: calc(40 * var(--u));
+  line-height: 1;
+  color: var(--c-heading);
+}

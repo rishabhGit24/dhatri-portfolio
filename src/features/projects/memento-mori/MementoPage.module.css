@@ -4,16 +4,13 @@
 }
 
 .iconLink {
-  display: grid;
-  place-items: center;
-  width: calc(56 * var(--u));
-  height: calc(56 * var(--u));
-  color: var(--c-ink-soft);
+  display: block;
 }
 
+/* hand-drawn download tile (95x85 source) */
 .icon {
-  width: calc(44 * var(--u));
-  height: calc(44 * var(--u));
+  width: calc(64 * var(--u));
+  height: auto;
 }
 
 .label {

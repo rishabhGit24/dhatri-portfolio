@@ -3,6 +3,7 @@ import { Artboard } from '@/components/artboard/Artboard';
 import { ImageButtons, Sprites } from '@/components/artboard/ArtLayers';
 import { images, size, slices, sprites } from '@/assets/projects/memento-mori/manifest';
 import { categories, projects } from '@/content/catalog';
+import downloadIcon from '@/assets/projects/memento-mori/download-icon.png';
 import { boxStyle } from '@/lib/units';
 import styles from './MementoPage.module.css';
 
@@ -52,9 +53,7 @@ export function MementoPage() {
               style={boxStyle({ x: image.x, y: image.y + image.h + 14, w: image.w })}
             >
               <a className={`${styles.iconLink} wiggle-on-hover`} href={image.full} download={file} aria-label={label} title={label}>
-                <svg className={styles.icon} viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M12 3.5c.2 4.6.1 9.3-.1 13.9M6.6 12.4c1.8 1.7 3.6 3.4 5.3 5.2 1.8-1.9 3.7-3.6 5.6-5.3M4.5 20.6c5-.4 10-.4 15 .1" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
+                <img className={styles.icon} src={downloadIcon} alt="" width={95} height={85} />
               </a>
             </div>
           ))}

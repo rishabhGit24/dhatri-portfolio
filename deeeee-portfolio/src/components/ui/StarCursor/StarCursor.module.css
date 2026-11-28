@@ -1,0 +1,31 @@
+.cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.cursor[data-visible='true'] {
+  opacity: 1;
+}
+
+.star {
+  width: 30px;
+  height: 30px;
+  translate: -50% -50%;
+  transition:
+    scale 180ms var(--ease-pop),
+    rotate 300ms var(--ease-pop);
+}
+
+.cursor[data-hover='true'] .star {
+  scale: 1.35;
+  rotate: 18deg;
+}
+
+.cursor[data-pressed='true'] .star {
+  scale: 0.85;
+}

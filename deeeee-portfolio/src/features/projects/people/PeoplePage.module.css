@@ -1,0 +1,67 @@
+.canvas {
+  position: relative;
+}
+
+.heading {
+  margin: 0;
+  color: var(--c-logo);
+}
+
+.grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.polaroid {
+  display: block;
+  background: var(--c-card);
+}
+
+.polaroid:hover,
+.polaroid:focus-visible {
+  z-index: 2;
+}
+
+.photo {
+  object-fit: cover;
+}
+
+.caption img {
+  width: 100%;
+  height: 100%;
+}
+
+.underline {
+  position: absolute;
+  left: 0;
+  bottom: calc(-10 * var(--u));
+  width: 100%;
+  height: calc(14 * var(--u));
+  overflow: visible;
+}
+
+.underline path {
+  fill: none;
+  stroke: var(--c-ink-soft);
+  stroke-width: 3;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Drawn in left-to-right on hover. */
+.underline {
+  clip-path: inset(-50% 100% -50% 0);
+  transition: clip-path 380ms var(--ease-out);
+}
+
+.polaroid:hover .underline,
+.polaroid:focus-visible .underline {
+  clip-path: inset(-50% 0 -50% 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .underline {
+    transition: none;
+  }
+}

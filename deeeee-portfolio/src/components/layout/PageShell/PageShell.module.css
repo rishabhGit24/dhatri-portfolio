@@ -1,0 +1,39 @@
+.page {
+  min-height: 100vh;
+  max-width: calc(1440 * var(--u));
+  margin-inline: auto;
+  padding-bottom: calc(40 * var(--u));
+}
+
+.main {
+  position: relative;
+}
+
+.heading {
+  margin: calc(124 * var(--u)) 0 calc(55 * var(--u));
+  text-align: center;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: calc(92 * var(--u));
+  line-height: calc(110 * var(--u));
+  color: var(--c-heading);
+}
+
+.heading[data-nested='true'] {
+  margin-top: calc(-70 * var(--u));
+  font-size: calc(54 * var(--u));
+}
+
+.overviewCard {
+  display: flex;
+  flex-direction: column;
+}
+
+.overviewBody {
+  position: relative;
+  flex: 1;
+}
+
+.projectBody {
+  position: relative;
+}

@@ -39,39 +39,28 @@
   transform: rotate(8deg) scale(1.06);
 }
 
-.columns {
-  position: absolute;
-  top: calc(355 * var(--u));
-  left: calc(108 * var(--u));
-  display: grid;
-  grid-template-columns: calc(745 * var(--u)) auto;
-}
-
+/* Words are the design's hand lettering (lettering.ts), each placed at its spot on the menu frame. */
 .kicker {
-  margin: 0 0 calc(42 * var(--u)) calc(4 * var(--u));
-  font-family: var(--font-hand);
-  font-weight: 700;
-  font-size: calc(34 * var(--u));
+  margin: 0;
   color: #fff;
 }
 
 .list {
-  display: grid;
-  gap: calc(8 * var(--u));
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.kicker svg,
+.link svg {
+  display: block;
+}
+
 .link {
-  position: relative;
-  display: inline-block;
-  font-family: var(--font-hand);
-  font-weight: 700;
-  font-size: calc(72 * var(--u));
-  line-height: 1.15;
+  display: block;
   color: #fff;
   text-decoration: none;
+  transform-origin: left center;
   transition:
     transform 220ms var(--ease-pop),
     color 200ms ease;
@@ -83,11 +72,18 @@
   color: var(--c-menu-accent);
 }
 
-.underline {
-  position: absolute;
-  left: 0;
-  bottom: calc(-6 * var(--u));
+.pill img {
+  display: block;
   width: 100%;
+  height: auto;
+}
+
+/* sits just under the baseline like the design's underline (it crosses descenders) */
+.link .underline {
+  position: absolute;
+  left: calc(-2 * var(--u));
+  top: calc(var(--base) + 10 * var(--u));
+  width: calc(100% + 8 * var(--u));
   height: calc(18 * var(--u));
   color: #fff;
 }

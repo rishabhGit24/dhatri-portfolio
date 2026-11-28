@@ -1,0 +1,68 @@
+/*
+ * Reusable interaction animations. Apply the class, tune with the CSS variables.
+ *
+ *  .lift-on-hover    the "raised" pop-up used for every clickable project image
+ *  .wiggle-on-hover  the small hand-drawn wiggle (arrows, flowers, play buttons)
+ *  .fade-in          fade used by every hover label
+ */
+
+.lift-on-hover {
+  transition:
+    transform var(--dur-lift) var(--ease-pop),
+    box-shadow var(--dur-lift) var(--ease-out),
+    filter var(--dur-lift) var(--ease-out);
+  will-change: transform;
+}
+.lift-on-hover:hover,
+.lift-on-hover:focus-visible,
+.lift-on-hover[data-lifted='true'] {
+  transform: translateY(var(--lift-y)) scale(var(--lift-scale));
+  box-shadow: var(--lift-shadow);
+}
+
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(calc(var(--wiggle-angle) * -1));
+  }
+  45% {
+    transform: rotate(var(--wiggle-angle));
+  }
+  70% {
+    transform: rotate(calc(var(--wiggle-angle) * -0.5));
+  }
+  85% {
+    transform: rotate(calc(var(--wiggle-angle) * 0.25));
+  }
+}
+
+.wiggle-on-hover:hover,
+.wiggle-on-hover:focus-visible,
+.wiggle-target:hover .wiggle-on-hover,
+.wiggle-target:focus-visible .wiggle-on-hover {
+  animation: wiggle var(--wiggle-duration) ease-in-out infinite;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lift-on-hover,
+  .lift-on-hover:hover {
+    transition: none;
+    transform: none;
+  }
+  .wiggle-on-hover:hover,
+  .wiggle-target:hover .wiggle-on-hover {
+    animation: none;
+  }
+}

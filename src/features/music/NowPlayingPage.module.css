@@ -146,21 +146,6 @@
   letter-spacing: 0.04em;
 }
 
-.wheelText {
-  font-family: var(--font-hand);
-  font-weight: 700;
-  font-size: 20px;
-  text-anchor: middle;
-  fill: #000;
-}
-
-.wheelGlyph {
-  font-size: 22px;
-  text-anchor: middle;
-  dominant-baseline: middle;
-  fill: #000;
-}
-
 .progress {
   fill: none;
   stroke: var(--c-ink-soft);
@@ -171,10 +156,10 @@
 
 .play {
   position: absolute;
-  left: calc((212 - 42) * var(--u));
-  top: calc((565 - 42) * var(--u));
-  width: calc(84 * var(--u));
-  height: calc(84 * var(--u));
+  left: calc((212 - 42.5) * var(--u));
+  top: calc((565 - 42.5) * var(--u));
+  width: calc(85 * var(--u));
+  height: calc(85 * var(--u));
   border-radius: 50%;
 }
 

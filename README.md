@@ -2,20 +2,6 @@
 
 Static portfolio site for Dhatri N Prasad, built from the Figma file with React 19, TypeScript, Vite and React Router. No backend; deploys to Vercel as a static site.
 
-## 🚀 Quick Deploy to Vercel
-
-**One-Click Deploy:**
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/rishabhGit24/dhatri-portfolio)
-
-**Or via Vercel Dashboard:**
-
-1. Go to [vercel.com/new](https://vercel.com/new)
-2. Import this repository: `https://github.com/rishabhGit24/dhatri-portfolio`
-3. Click "Deploy" - Vercel auto-detects everything!
-
-The `vercel.json` is pre-configured for optimal deployment.
-
 ## Quick start
 
 ```bash
@@ -76,10 +62,12 @@ PYTHON=.venv/bin/python tools/figma-export/run.sh memento_mori    # one page
 PYTHON=.venv/bin/python tools/figma-export/run.sh all             # every page
 ```
 
+The menu's hand lettering has no Figma export, so it is traced from the canvas screenshot `design/menu-frames.png`: `python tools/figma-export/extract_menu_lettering.py` writes `src/components/layout/MenuOverlay/lettering.ts`.
+
 `FIGMA_SRC` defaults to `../design/raw`. Some pages have a follow-up script that must run after the main one (it writes into the same asset folder): `dettol_hover` after `dettol` (`all` runs them in that order). Key helpers in `figlib.py`: `vec_svg` (rebuild vectors as SVG, mapping a colour to `currentColor` for theming), `matte` (exact transparent render of any region via white/black difference matting), `key_out` (line art from flat-background PNGs).
 
 ## Fonts and third-party content
 
 - **Satoshi** (Indian Type Foundry, ITF Free Font License): body copy, matches the Figma text.
-- **Gaegu** (SIL OFL): used where the design has no hand-drawn lettering (hover labels, menu, headings, footer credit). The design's hand lettering itself is used as extracted artwork wherever it exists.
+- **Gaegu** (SIL OFL): used where the design has no hand-drawn lettering (hover labels, headings, footer credit). The menu uses the design's own lettering, traced to SVG. The design's hand lettering itself is used as extracted artwork wherever it exists.
 - **Now playing** fetches 30 s previews and artwork from Apple's public iTunes Lookup API at runtime (stored URLs are fallbacks) and plays 15 s per click.

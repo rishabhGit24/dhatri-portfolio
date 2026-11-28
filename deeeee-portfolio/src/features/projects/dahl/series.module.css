@@ -1,0 +1,54 @@
+.body {
+  position: relative;
+}
+
+.heading {
+  z-index: 2;
+  margin: 0;
+  background: var(--c-heading);
+  mask-size: 100% 100%;
+  -webkit-mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+  transition: background-color 300ms ease;
+}
+
+.tile {
+  position: absolute;
+  display: block;
+}
+
+.frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.tile:hover .frame,
+.tile:focus-visible .frame {
+  transform: translateY(var(--lift-y)) scale(var(--lift-scale));
+  box-shadow: var(--lift-shadow);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Hover frames in Figma: the artwork drops to 62% brightness. */
+.shade {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.38);
+  opacity: 0;
+  transition: opacity var(--dur-fade) ease;
+}
+
+.tile:hover .shade,
+.tile:focus-visible .shade {
+  opacity: 1;
+}

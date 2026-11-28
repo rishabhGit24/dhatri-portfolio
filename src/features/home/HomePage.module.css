@@ -50,3 +50,8 @@
   right: 0;
   top: calc(1218 * var(--u));
 }
+
+/* The landing frame ends at 1350: the credit line sits snug under the controls. */
+.credit {
+  margin-top: 0;
+}

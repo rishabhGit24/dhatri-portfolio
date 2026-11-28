@@ -10,7 +10,7 @@ import dettolThumb from '@/assets/thumbs/dettol-home.jpg';
 import leapThumb from '@/assets/thumbs/leap-home.jpg';
 import oasisThumb from '@/assets/thumbs/oasis-home.jpg';
 import tanishqThumb from '@/assets/thumbs/tanishq-home.jpg';
-import { SiteFooter } from '@/components/layout/SiteFooter/SiteFooter';
+import { SiteCredit, SiteFooter } from '@/components/layout/SiteFooter/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader/SiteHeader';
 import { ProjectTile } from '@/components/ui/ProjectTile/ProjectTile';
 import { projects } from '@/content/catalog';
@@ -94,6 +94,7 @@ export function HomePage() {
         </main>
         <div className={styles.footer}>
           <SiteFooter variant="page" />
+          <SiteCredit className={styles.credit} />
         </div>
       </div>
     </div>

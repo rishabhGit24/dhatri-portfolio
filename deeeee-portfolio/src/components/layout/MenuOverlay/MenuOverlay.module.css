@@ -1,0 +1,93 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-menu);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: var(--c-night);
+  animation: fade-in var(--dur-fade) ease;
+  /* the footer controls on the dark menu use the menu accent */
+  --c-footer-text: var(--c-menu-accent);
+}
+
+.canvas,
+.footer {
+  width: 100%;
+  max-width: calc(1440 * var(--u));
+  margin-inline: auto;
+}
+
+.canvas {
+  position: relative;
+  flex: 1;
+  min-height: calc(1180 * var(--u));
+}
+
+.logo,
+.close {
+  display: block;
+  color: var(--c-menu-accent);
+}
+
+.close {
+  transition: transform 200ms var(--ease-pop);
+}
+
+.close:hover,
+.close:focus-visible {
+  transform: rotate(8deg) scale(1.06);
+}
+
+/* Words are the design's hand lettering (lettering.ts), each placed at its spot on the menu frame. */
+.kicker {
+  margin: 0;
+  color: #fff;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kicker svg,
+.link svg {
+  display: block;
+}
+
+.link {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  transform-origin: left center;
+  transition:
+    transform 220ms var(--ease-pop),
+    color 200ms ease;
+}
+
+.link:hover,
+.link:focus-visible {
+  transform: translateX(calc(10 * var(--u))) rotate(-1.5deg);
+  color: var(--c-menu-accent);
+}
+
+.pill img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* sits just under the baseline like the design's underline (it crosses descenders) */
+.link .underline {
+  position: absolute;
+  left: calc(-2 * var(--u));
+  top: calc(var(--base) + 10 * var(--u));
+  width: calc(100% + 8 * var(--u));
+  height: calc(18 * var(--u));
+  color: #fff;
+}
+
+.footer {
+  padding-bottom: calc(40 * var(--u));
+}

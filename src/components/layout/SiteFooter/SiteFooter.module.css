@@ -43,11 +43,10 @@
   text-align: center;
   font-family: var(--font-hand);
   font-weight: 700;
-  font-size: max(18px, calc(26 * var(--u)));
+  font-size: calc(26 * var(--u));
   letter-spacing: 0.04em;
   white-space: nowrap;
   color: var(--c-footer-text);
-  line-height: 1.2;
 }
 
 /* Theme picker */

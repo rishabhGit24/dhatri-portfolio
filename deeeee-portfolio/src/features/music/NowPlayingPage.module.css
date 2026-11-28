@@ -1,0 +1,206 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: calc(60 * var(--u));
+  background: var(--c-night);
+  --c-footer-text: var(--c-menu-accent);
+}
+
+:global(html):has(.page),
+:global(body):has(.page) {
+  background: var(--c-night);
+}
+
+.header {
+  position: sticky;
+  top: calc(-70 * var(--u));
+  z-index: var(--z-header);
+  height: calc(250 * var(--u));
+  max-width: calc(1440 * var(--u));
+  margin-inline: auto;
+  background: var(--c-night);
+}
+
+.logo {
+  color: var(--c-menu-accent);
+}
+
+.home {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: calc(30 * var(--u));
+  color: var(--c-ink-soft);
+  text-decoration: none;
+  background: #fff;
+  border: calc(3 * var(--u)) solid var(--c-ink-soft);
+  border-radius: 55% 45% 50% 50% / 60% 55% 45% 40%;
+  rotate: -4deg;
+  transition: transform 200ms var(--ease-pop);
+}
+
+.home:hover,
+.home:focus-visible {
+  transform: rotate(-3deg) scale(1.06);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(24 * var(--u));
+  margin: calc(78 * var(--u)) 0 calc(60 * var(--u));
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: calc(110 * var(--u));
+  line-height: 1;
+  color: #fff;
+}
+
+.headingIcon {
+  width: calc(130 * var(--u));
+  height: auto;
+  color: var(--c-menu-accent);
+}
+
+.card {
+  position: relative;
+  width: calc(1279 * var(--u));
+  min-height: calc(2771 * var(--u));
+  margin: 0 auto calc(40 * var(--u));
+  padding: calc(99 * var(--u)) 0 calc(150 * var(--u)) calc(101 * var(--u));
+  background: var(--c-paper);
+  border-radius: calc(78 * var(--u));
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, calc(425 * var(--u)));
+  column-gap: calc(223 * var(--u));
+  row-gap: calc(146 * var(--u));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* iPod */
+.ipod {
+  position: relative;
+  width: calc(425 * var(--u));
+  height: calc(730 * var(--u));
+}
+
+.ipodBody,
+.wheel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cover {
+  position: absolute;
+  left: calc(48 * var(--u));
+  top: calc(44 * var(--u));
+  width: calc(330 * var(--u));
+  height: calc(290 * var(--u));
+}
+
+.cover img {
+  position: absolute;
+  inset: calc(4 * var(--u));
+  width: calc(100% - 8 * var(--u));
+  height: calc(100% - 8 * var(--u));
+  object-fit: cover;
+}
+
+.cover svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.title {
+  position: absolute;
+  left: calc(48 * var(--u));
+  top: calc(340 * var(--u));
+  margin: 0;
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: calc(38 * var(--u));
+  line-height: 1.1;
+  color: #000;
+}
+
+.artist {
+  position: absolute;
+  left: calc(50 * var(--u));
+  top: calc(385 * var(--u));
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: calc(18 * var(--u));
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.progress {
+  fill: none;
+  stroke: var(--c-ink-soft);
+  stroke-width: 5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 120ms linear;
+}
+
+.play {
+  position: absolute;
+  left: calc((212 - 42.5) * var(--u));
+  top: calc((565 - 42.5) * var(--u));
+  width: calc(85 * var(--u));
+  height: calc(85 * var(--u));
+  border-radius: 50%;
+}
+
+.play svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  --wiggle-angle: 10deg;
+}
+
+.playIcon {
+  opacity: 0;
+  transition: opacity var(--dur-fade) ease;
+}
+
+.ipod:hover .playIcon,
+.play:focus-visible .playIcon {
+  opacity: 1;
+}
+
+/* Hovering the song (anywhere on the iPod) makes the play button wiggle for attention:
+   a round button barely shows a pure rotation, so it also bobs and grows a little. */
+.ipod:hover .play svg {
+  animation: play-nudge 1100ms ease-in-out infinite;
+}
+
+@keyframes play-nudge {
+  0%, 60%, 100% { transform: rotate(0deg) scale(1); }
+  10% { transform: rotate(-12deg) scale(1.12); }
+  22% { transform: rotate(10deg) scale(1.12); }
+  34% { transform: rotate(-7deg) scale(1.08); }
+  46% { transform: rotate(4deg) scale(1.03); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ipod:hover .play svg {
+    animation: none;
+  }
+}
+
+.play:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}

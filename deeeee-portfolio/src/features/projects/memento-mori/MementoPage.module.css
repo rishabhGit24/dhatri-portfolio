@@ -1,0 +1,24 @@
+.download {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.iconLink {
+  display: block;
+}
+
+/* hand-drawn download tile (95x85 source) */
+.icon {
+  width: calc(64 * var(--u));
+  height: auto;
+}
+
+.label {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: calc(24 * var(--u));
+  line-height: calc(24 * var(--u));
+  white-space: nowrap;
+  color: #000;
+}

@@ -1,0 +1,32 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  height: calc(56 * var(--u));
+  padding: 0 calc(24 * var(--u)) calc(3 * var(--u));
+  font-family: var(--font-hand);
+  font-weight: 700;
+  font-size: calc(30 * var(--u));
+  color: #fff;
+  text-decoration: none;
+  background: var(--c-ink-soft);
+  border-radius: 999px / 80%;
+  rotate: -1.5deg;
+  transition:
+    transform var(--dur-lift) var(--ease-pop),
+    box-shadow var(--dur-lift) ease;
+}
+
+.pill:hover,
+.pill:focus-visible {
+  transform: translateY(calc(-3 * var(--u))) rotate(-1deg);
+  box-shadow: 0 calc(6 * var(--u)) calc(14 * var(--u)) rgb(0 0 0 / 0.25);
+}
+
+.text {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  line-height: 1;
+  white-space: nowrap;
+}
