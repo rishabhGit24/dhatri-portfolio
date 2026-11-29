@@ -78,19 +78,23 @@ interface SeriesDetailProps {
   title: string;
   back: { to: string; label: string };
   manifest: { size: { width: number; height: number }; slices: ArtSlice[]; images: Record<string, ArtImage> };
-  description: ReactNode;
+  /** Screen-reader text for copy that is baked into the slices. */
+  description?: ReactNode;
   /** Page-background art above the card (e.g. a heading). */
   beforeCard?: ReactNode;
+  /** Visible overlays on the artboard, card-local design px (e.g. copy the frame export lacks). */
+  children?: ReactNode;
 }
 
 /** A single artwork page: slices from the frame + the artwork opening in the lightbox. */
-export function SeriesDetail({ title, back, manifest, description, beforeCard }: SeriesDetailProps) {
+export function SeriesDetail({ title, back, manifest, description, beforeCard, children }: SeriesDetailProps) {
   return (
     <ProjectLayout title={title} back={back}>
       {beforeCard}
       <SeriesCard height={manifest.size.height}>
         <Artboard size={manifest.size} slices={manifest.slices} description={description}>
           <ImageButtons images={manifest.images} />
+          {children}
         </Artboard>
       </SeriesCard>
     </ProjectLayout>
