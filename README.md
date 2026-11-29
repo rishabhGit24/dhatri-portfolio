@@ -64,6 +64,8 @@ PYTHON=.venv/bin/python tools/figma-export/run.sh all             # every page
 
 The menu's hand lettering has no Figma export, so it is traced from the canvas screenshot `design/menu-frames.png`: `python tools/figma-export/extract_menu_lettering.py` writes `src/components/layout/MenuOverlay/lettering.ts`.
 
+The home page art stops at the girl's ankles, so the soles of her boots are added below it: `python tools/figma-export/extract_home_boots.py` fits `design/girl-black.png` (grape, jam) and `design/girl-brown.png` (moss) to her legs and writes `src/assets/home/boots-<theme>.webp` and `src/features/home/bootsBox.ts`. The original art is also kept in `design/home-art/`.
+
 `FIGMA_SRC` defaults to `../design/raw`. Some pages have a follow-up script that must run after the main one (it writes into the same asset folder): `dettol_hover` after `dettol` (`all` runs them in that order). Key helpers in `figlib.py`: `vec_svg` (rebuild vectors as SVG, mapping a colour to `currentColor` for theming), `matte` (exact transparent render of any region via white/black difference matting), `key_out` (line art from flat-background PNGs).
 
 ## Fonts and third-party content

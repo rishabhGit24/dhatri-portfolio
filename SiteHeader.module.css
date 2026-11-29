@@ -1,0 +1,81 @@
+.header {
+  position: relative;
+  z-index: var(--z-header);
+  width: 100%;
+  height: calc(250 * var(--u));
+  background: var(--c-bg);
+  transition: background-color 300ms ease;
+}
+
+/* Sticky with a negative offset: the generous top margin scrolls away,
+   the logo + icon row stays pinned. */
+.header[data-sticky='true'] {
+  position: sticky;
+  top: calc(-70 * var(--u));
+}
+
+.logo {
+  color: var(--c-logo);
+}
+
+.icon {
+  display: block;
+  color: var(--c-ink);
+  transition: transform 200ms var(--ease-pop);
+}
+
+.icon:hover,
+.icon:focus-visible {
+  transform: rotate(-6deg) scale(1.06);
+}
+
+.menu {
+  color: var(--c-bubble);
+}
+
+.bubble {
+  --wiggle-angle: 2.5deg;
+}
+
+.fill {
+  width: 100%;
+  height: 100%;
+}
+
+/* Logo hover: the letters wiggle once each, one after the other, like dominoes.
+   Paths in logo.svg run d, e, e, ".", e, e, e, so the dot goes last. */
+.logo path {
+  --wiggle-angle: 8deg;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.logo:hover path,
+.logo:focus-visible path {
+  animation: letter-wiggle 380ms ease-in-out both;
+  animation-delay: calc(var(--i) * 55ms);
+}
+
+@keyframes letter-wiggle {
+  0%,
+  100% { transform: rotate(0deg); }
+  20% { transform: rotate(calc(var(--wiggle-angle) * -1)); }
+  45% { transform: rotate(var(--wiggle-angle)); }
+  70% { transform: rotate(calc(var(--wiggle-angle) * -0.5)); }
+  85% { transform: rotate(calc(var(--wiggle-angle) * 0.25)); }
+}
+
+.logo path:nth-of-type(1) { --i: 0; }
+.logo path:nth-of-type(2) { --i: 1; }
+.logo path:nth-of-type(3) { --i: 2; }
+.logo path:nth-of-type(5) { --i: 3; }
+.logo path:nth-of-type(6) { --i: 4; }
+.logo path:nth-of-type(7) { --i: 5; }
+.logo path:nth-of-type(4) { --i: 6; }
+
+@media (prefers-reduced-motion: reduce) {
+  .logo:hover path,
+  .logo:focus-visible path {
+    animation: none;
+  }
+}
