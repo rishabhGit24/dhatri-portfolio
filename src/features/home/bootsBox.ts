@@ -2,7 +2,7 @@
 import type { Theme } from '@/app/providers/SettingsProvider';
 
 export const BOOTS_BOX: Record<Theme, { x: number; y: number; w: number; h: number }> = {
-  grape: { x: 926.6, y: 1230.7, w: 126.9, h: 24.4 },
-  jam: { x: 922.6, y: 1231.0, w: 116.7, h: 14.2 },
-  moss: { x: 891.5, y: 1230.6, w: 127.9, h: 17.1 },
+  grape: { x: 923.5, y: 1161.6, w: 137.9, h: 96.2 },
+  jam: { x: 922.4, y: 1161.8, w: 133.5, h: 83.3 },
+  moss: { x: 889.9, y: 1161.9, w: 139.9, h: 84.3 },
 };

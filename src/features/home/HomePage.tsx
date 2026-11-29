@@ -6,6 +6,9 @@ import type { Theme } from '@/app/providers/SettingsProvider';
 import artGrape from '@/assets/home/art-grape.webp';
 import artJam from '@/assets/home/art-jam.webp';
 import artMoss from '@/assets/home/art-moss.webp';
+import bootsGrape from '@/assets/home/boots-grape.webp';
+import bootsJam from '@/assets/home/boots-jam.webp';
+import bootsMoss from '@/assets/home/boots-moss.webp';
 import dettolThumb from '@/assets/thumbs/dettol-home.jpg';
 import leapThumb from '@/assets/thumbs/leap-home.jpg';
 import oasisThumb from '@/assets/thumbs/oasis-home.jpg';
@@ -17,10 +20,13 @@ import { projects } from '@/content/catalog';
 import type { ProjectSlug } from '@/content/catalog';
 import { boxStyle } from '@/lib/units';
 import { Girl } from './Girl';
+import { BOOTS_BOX } from './bootsBox';
 import { ART_BOX, HOME_SIZE, homeLayouts } from './layout';
 import styles from './HomePage.module.css';
 
 const ART: Record<Theme, string> = { grape: artGrape, jam: artJam, moss: artMoss };
+/** The art band stops at the girl's ankles; the soles of her boots continue below it. */
+const BOOTS: Record<Theme, string> = { grape: bootsGrape, jam: bootsJam, moss: bootsMoss };
 const THUMBS: Partial<Record<ProjectSlug, string>> = {
   oasis: oasisThumb,
   tanishq: tanishqThumb,
@@ -71,6 +77,7 @@ export function HomePage() {
         <main>
           <h1 className="sr-only">deeeee. — portfolio of Dhatri N Prasad</h1>
           <img className={styles.art} src={ART[theme]} alt="" style={boxStyle(ART_BOX)} draggable={false} />
+          <img className={styles.art} src={BOOTS[theme]} alt="" style={boxStyle(BOOTS_BOX[theme])} draggable={false} />
           <Girl layout={layout} />
           <ul className={styles.tiles} aria-label="Featured work">
             {layout.tiles.map(({ slug, rect, label }) => {
