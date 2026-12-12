@@ -17,9 +17,11 @@
   top: calc(98 * var(--u));
 }
 
+/* Rishabh's title sits on the right, mirroring Dhatri's on the left. */
 .title[data-who='developer'] {
-  left: calc(42 * var(--u));
+  right: calc(42 * var(--u));
   top: calc(1335 * var(--u));
+  text-align: right;
 }
 
 .text {

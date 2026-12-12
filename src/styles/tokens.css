@@ -51,7 +51,7 @@
   --c-bg: #a6b100;
   --c-logo: #312722;
   --c-bubble: #fff6ec;
-  --c-picker: #f6f4ed;
+  --c-picker: #a6b100; /* the Moss pill is filled with its own green, like Jam and Grape */
   --c-footer-text: #fff9dc;
   --c-heading: #231f20;
   --c-menu-accent: #a6b100;

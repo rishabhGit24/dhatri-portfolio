@@ -137,7 +137,7 @@ export function DesignerPage() {
 
       <section aria-labelledby="developer-title">
         <h2 id="developer-title" className={styles.title} data-who="developer">
-          Rishabh. Between coding and DayDreaming
+          Rishabh. Between coding and dreaming
         </h2>
         <div className={styles.text} data-col="left" data-who="developer">
           <p>
