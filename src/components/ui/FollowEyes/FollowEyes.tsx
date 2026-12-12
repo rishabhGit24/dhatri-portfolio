@@ -42,6 +42,10 @@ interface FollowEyesProps {
   pupilColour: string;
   /** Cheeks that blush while the drawing is hovered (like the home page girl). */
   blush?: Cheek[];
+  /** Blush now, hovered or not (e.g. when someone clicks her name). */
+  blushing?: boolean;
+  /** Anchor id, so a link can bring the drawing into view. */
+  id?: string;
   /** How far the pupils may travel, as a share of the room left in each eye. */
   reach?: { x: number; y: number };
 }
@@ -60,6 +64,8 @@ export function FollowEyes({
   eyeWhite,
   pupilColour,
   blush,
+  blushing = false,
+  id,
   reach = { x: 0.55, y: 0.4 },
 }: FollowEyesProps) {
   const svgRef = useRef<SVGSVGElement>(null);
@@ -90,7 +96,9 @@ export function FollowEyes({
 
   return (
     <div
+      id={id}
       className={styles.wrap}
+      data-blush={blushing || undefined}
       style={boxStyle({ ...box, h: (box.w * size.height) / size.width })}
     >
       <svg

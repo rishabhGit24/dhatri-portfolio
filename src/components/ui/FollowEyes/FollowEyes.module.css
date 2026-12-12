@@ -13,7 +13,8 @@ svg.layer {
   transition: opacity 400ms ease;
 }
 
-.wrap:hover .blush {
+.wrap:hover .blush,
+.wrap[data-blush='true'] .blush {
   opacity: 0.75;
 }
 

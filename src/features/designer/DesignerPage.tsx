@@ -1,3 +1,6 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { MouseEvent } from 'react';
+
 import designerMoss from '@/assets/designer/designer-moss.webp';
 import designerPink from '@/assets/designer/designer-pink.webp';
 import developerMoss from '@/assets/designer/developer-moss.webp';
@@ -50,10 +53,68 @@ const DEVELOPER = {
   ],
 } as const;
 
+/** How long Dhatri blushes after someone clicks her name in Rishabh's intro. */
+const BLUSH_MS = 3000;
+const SCROLL_KEYS = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']);
+
+/**
+ * Click her name: scroll to her and blush for 3 s. The blush stops early as soon as the visitor
+ * scrolls on their own (wheel, touch, keys, or any scroll once the smooth scroll has landed).
+ */
+function useNameBlush(targetId: string) {
+  const [on, setOn] = useState(false);
+  const cleanup = useRef<() => void>(() => undefined);
+  useEffect(() => () => cleanup.current(), []);
+
+  const onClick = useCallback(
+    (e: MouseEvent<HTMLAnchorElement>) => {
+      e.preventDefault();
+      cleanup.current();
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+      setOn(true);
+
+      let landed = false;
+      const land = () => {
+        landed = true;
+      };
+      const stop = () => {
+        setOn(false);
+        cleanup.current();
+      };
+      const onScroll = () => landed && stop();
+      const onKey = (k: KeyboardEvent) => SCROLL_KEYS.has(k.key) && stop();
+      const timer = window.setTimeout(stop, BLUSH_MS);
+      // Browsers without `scrollend`: count the smooth scroll as landed after a second.
+      const landTimer = 'onscrollend' in window ? 0 : globalThis.setTimeout(land, 1000);
+      window.addEventListener('scrollend', land, { once: true });
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('wheel', stop, { passive: true });
+      window.addEventListener('touchmove', stop, { passive: true });
+      window.addEventListener('keydown', onKey);
+      cleanup.current = () => {
+        window.clearTimeout(timer);
+        window.clearTimeout(landTimer);
+        window.removeEventListener('scrollend', land);
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('wheel', stop);
+        window.removeEventListener('touchmove', stop);
+        window.removeEventListener('keydown', onKey);
+        cleanup.current = () => undefined;
+      };
+    },
+    [targetId],
+  );
+  return { blushing: on, onClick };
+}
+
 /** Designer & Developer (design frame 1440x3538; card at 81, 543). Pink accessories on Jam and Grape, green on Moss. */
 export function DesignerPage() {
   const { theme } = useSettings();
   const moss = theme === 'moss';
+  const dhatri = useNameBlush('dhatri');
   return (
     <NightPage
       title="Designer & Developer"
@@ -139,6 +200,8 @@ export function DesignerPage() {
           pupils={[...DESIGNER.pupils]}
           eyes={[...DESIGNER.eyes]}
           blush={[...DESIGNER.blush]}
+          id="dhatri"
+          blushing={dhatri.blushing}
           eyeWhite={EYE_WHITE}
           pupilColour="#000"
         />
@@ -178,15 +241,8 @@ export function DesignerPage() {
             >
               NurtureNest
             </a>{' '}
-            and the other things I’ve built started with problems I wanted to solve, not just
-            another technology I wanted to try. Lately, I’ve been exploring AI, multi-agent systems
-            and ways to make software do more than just follow instructions.
-          </p>
-        </div>
-        <div className={styles.text} data-col="right" data-who="developer">
-          <p>
-            I graduated in Information Science and Engineering in 2025 and currently work as a
-            software engineer at{' '}
+            and the rest began as problems I wanted to solve, not technologies I wanted to try. I
+            graduated in Information Science and Engineering in 2025, work as a software engineer at{' '}
             <a
               className={styles.link}
               href={RISHABH_LINKEDIN}
@@ -195,7 +251,20 @@ export function DesignerPage() {
             >
               SpeakUp
             </a>
-            . There’s still a lot I want to learn, build and probably rebuild along the way.
+            , and lately I’ve been exploring AI and multi-agent systems: ways to make software do
+            more than follow instructions.
+          </p>
+        </div>
+        <div className={styles.text} data-col="right" data-who="developer">
+          <p>
+            On this site, I’m the one who didn’t hold the pencil.{' '}
+            <a className={styles.link} href="#dhatri" onClick={dhatri.onClick}>
+              Dhatri
+            </a>{' '}
+            drew every wobbly line; my job was to make a browser respect them. That meant tracing
+            her handwriting into vectors, teaching eyes to follow your cursor, and a long
+            negotiation with a pair of boots that kept getting cut off. Every line is hers. Any bugs
+            are mine.
           </p>
           <p>
             I have a thing for well-made suits, elegant watches, ambitious ideas and the occasional
