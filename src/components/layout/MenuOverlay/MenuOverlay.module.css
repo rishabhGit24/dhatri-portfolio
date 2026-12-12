@@ -91,3 +91,14 @@
 .footer {
   padding-bottom: calc(40 * var(--u));
 }
+
+/* "Designer & Developer": three hand-drawn lines in one link. */
+.stack {
+  position: absolute;
+  inset: 0;
+}
+
+.stack svg {
+  display: block;
+  overflow: visible;
+}

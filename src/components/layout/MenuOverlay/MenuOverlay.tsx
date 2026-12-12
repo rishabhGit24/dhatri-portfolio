@@ -10,6 +10,7 @@ import { boxStyle, u } from '@/lib/units';
 import { SiteCredit, SiteFooter } from '../SiteFooter/SiteFooter';
 import homePill from './home-pill.png';
 import { lettering, type Lettering } from './lettering';
+import { menuWords } from './menuWords';
 import styles from './MenuOverlay.module.css';
 
 type Word = keyof typeof lettering;
@@ -51,6 +52,32 @@ const place = (word: Word, dy = 0) => {
   const l = lettering[word];
   return boxStyle({ x: l.x, y: l.y + dy, w: l.w, h: l.h }, { ['--base' as string]: u(l.base) });
 };
+
+/**
+ * "Designer & Developer", one word under the other, below Music (same hand, from the page heading).
+ * Each line: the word, its left offset and top inside the block (design px).
+ */
+const DD_LINES = [
+  { word: menuWords.designer, x: 0, y: 0 },
+  { word: menuWords.and, x: 6, y: 81 },
+  { word: menuWords.developer, x: 0, y: 163.3 },
+] as const;
+/** Block position: Music's left edge, Designer's baseline 118 below Music's; underlined under "Developer". */
+const DD = { x: 876, y: 822, w: 222, h: 221.3, base: 221.3 };
+/** The page heading's pen is a touch finer than the menu's. */
+const DD_STROKE = 0.6;
+
+function DesignerDeveloper() {
+  return (
+    <span className={styles.stack} aria-hidden="true">
+      {DD_LINES.map(({ word, x, y }, i) => (
+        <svg key={i} viewBox={`0 0 ${word.w} ${word.h}`} style={boxStyle({ x, y, w: word.w, h: word.h })}>
+          <path d={word.d} fill="currentColor" stroke="currentColor" strokeWidth={DD_STROKE} strokeLinejoin="round" />
+        </svg>
+      ))}
+    </span>
+  );
+}
 
 const Underline = () => (
   <svg className={styles.underline} viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true">
@@ -99,6 +126,8 @@ export function MenuOverlay() {
   const isCurrent = (item: Item) =>
     item.match === '/' ? pathname === '/' : pathname === item.match || pathname.startsWith(`${item.match}/`);
   const musicCurrent = pathname.startsWith('/music');
+  const aboutCurrent = pathname.startsWith('/about');
+  const ddCurrent = pathname.startsWith('/designer-developer');
 
   return createPortal(
     <div className={styles.overlay} role="dialog" aria-modal="true" aria-label="Menu">
@@ -146,10 +175,16 @@ export function MenuOverlay() {
           </ul>
           <ul className={styles.list}>
             <li>
-              <a href="#" className={styles.link} style={place('about', rightShift)}>
+              <Link
+                to="/about"
+                className={styles.link}
+                style={place('about', rightShift)}
+                aria-current={aboutCurrent ? 'page' : undefined}
+              >
                 <span className="sr-only">About me</span>
                 <Word word="about" />
-              </a>
+                {aboutCurrent && <Underline />}
+              </Link>
             </li>
             <li>
               <Link
@@ -161,6 +196,18 @@ export function MenuOverlay() {
                 <span className="sr-only">Music</span>
                 <Word word="music" />
                 {musicCurrent && <Underline />}
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/designer-developer"
+                className={styles.link}
+                style={boxStyle({ ...DD, y: DD.y + rightShift }, { ['--base' as string]: u(DD.base) })}
+                aria-current={ddCurrent ? 'page' : undefined}
+              >
+                <span className="sr-only">Designer &amp; Developer</span>
+                <DesignerDeveloper />
+                {ddCurrent && <Underline />}
               </Link>
             </li>
           </ul>

@@ -24,6 +24,8 @@ const FeedTheFinsPage = page(() => import('@/features/projects/feed-the-fins/Fee
 const MeTwicePage = page(() => import('@/features/projects/me-twice/MeTwicePages'), 'MeTwicePage');
 const MeTwicePiecePage = page(() => import('@/features/projects/me-twice/MeTwicePages'), 'MeTwicePiecePage');
 const NowPlayingPage = page(() => import('@/features/music/NowPlayingPage'), 'NowPlayingPage');
+const AboutPage = page(() => import('@/features/about/AboutPage'), 'AboutPage');
+const DesignerPage = page(() => import('@/features/designer/DesignerPage'), 'DesignerPage');
 const NotFoundPage = page(() => import('@/features/not-found/NotFoundPage'), 'NotFoundPage');
 
 export const routes: RouteObject[] = [
@@ -45,5 +47,7 @@ export const routes: RouteObject[] = [
   { path: '/experimental/me-twice', element: <MeTwicePage /> },
   { path: '/experimental/me-twice/:piece', element: <MeTwicePiecePage /> },
   { path: '/music', element: <NowPlayingPage /> },
+  { path: '/about', element: <AboutPage /> },
+  { path: '/designer-developer', element: <DesignerPage /> },
   { path: '*', element: <NotFoundPage /> },
 ];

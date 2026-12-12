@@ -1,0 +1,45 @@
+/* Placed from the design (card-local design px; the card starts at frame 81, 543). */
+.heading {
+  margin: 0;
+}
+
+.title {
+  position: absolute;
+  left: calc(42 * var(--u));
+  top: calc(110 * var(--u));
+  margin: 0;
+  font-weight: 700;
+  font-size: calc(36.4 * var(--u));
+  line-height: calc(48 * var(--u));
+  white-space: nowrap;
+}
+
+.text {
+  position: absolute;
+  left: calc(40 * var(--u));
+  top: calc(185 * var(--u));
+  color: #101010;
+  font-size: calc(24.1 * var(--u));
+  line-height: calc(32.3 * var(--u));
+  white-space: nowrap;
+}
+
+.text p {
+  margin: 0 0 calc(32.3 * var(--u));
+}
+
+.resume {
+  display: block;
+  transition: transform 200ms var(--ease-pop);
+}
+
+.resume img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.resume:hover,
+.resume:focus-visible {
+  transform: rotate(-3deg) scale(1.05);
+}

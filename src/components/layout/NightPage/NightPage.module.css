@@ -1,0 +1,69 @@
+/* Same night background as the menu and Now playing. Frame is 1440 wide; main starts at frame y 250. */
+.page {
+  min-height: 100vh;
+  padding-bottom: calc(60 * var(--u));
+  background: var(--c-night);
+  --c-footer-text: var(--c-menu-accent);
+}
+
+:global(html):has(.page),
+:global(body):has(.page) {
+  background: var(--c-night);
+}
+
+.header {
+  position: sticky;
+  top: calc(-70 * var(--u));
+  z-index: var(--z-header);
+  height: calc(250 * var(--u));
+  max-width: calc(1440 * var(--u));
+  margin-inline: auto;
+  background: var(--c-night);
+}
+
+.logo {
+  color: var(--c-menu-accent);
+}
+
+.home {
+  display: block;
+  rotate: -3deg;
+  transition: transform 200ms var(--ease-pop);
+}
+
+.home img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home:hover,
+.home:focus-visible {
+  transform: rotate(-3deg) scale(1.06);
+}
+
+.main {
+  position: relative;
+  max-width: calc(1440 * var(--u));
+  margin-inline: auto;
+}
+
+.card {
+  border-radius: calc(78 * var(--u));
+  overflow: hidden;
+  color: #000;
+  font-family: var(--font-body);
+}
+
+.card[data-card='paper'] {
+  background: var(--c-paper);
+}
+
+.card[data-card='white'] {
+  background: #fff;
+}
+
+.footer {
+  max-width: calc(1440 * var(--u));
+  margin: calc(70 * var(--u)) auto 0;
+}

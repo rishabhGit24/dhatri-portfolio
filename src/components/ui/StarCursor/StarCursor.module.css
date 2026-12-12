@@ -13,9 +13,12 @@
 }
 
 .pointer {
+  display: block;
   width: 32px;
   height: auto;
-  translate: -25% -5%;
+  /* hot spot: the tip of the nail */
+  translate: -16% -1%;
+  transform-origin: 16% 1%;
   transition:
     scale 180ms var(--ease-pop),
     rotate 300ms var(--ease-pop);

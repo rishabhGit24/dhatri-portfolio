@@ -2,14 +2,18 @@ import { useEffect, useRef } from 'react';
 
 import { useSettings } from '@/app/providers/SettingsProvider';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
-import pointerImg from '@/assets/pointer/Vector.png';
+import pointerPink from '@/assets/pointer/pointer-pink-star.png';
+import pointerWhite from '@/assets/pointer/pointer-white-star.png';
 import styles from './StarCursor.module.css';
 
 const INTERACTIVE = 'a, button, [role="button"], input, label, select, summary, [data-cursor="hover"]';
 
+/** The nail's star: pink on Jam and Grape, white on Moss. */
+const POINTER = { jam: pointerPink, grape: pointerPink, moss: pointerWhite } as const;
+
 /** Hand-drawn pointer that replaces the system cursor (toggle in the footer, on by default). */
 export function StarCursor() {
-  const { customCursor } = useSettings();
+  const { customCursor, theme } = useSettings();
   const finePointer = useMediaQuery('(pointer: fine)');
   const ref = useRef<HTMLDivElement>(null);
 
@@ -41,7 +45,7 @@ export function StarCursor() {
   if (!customCursor || !finePointer) return null;
   return (
     <div ref={ref} className={styles.cursor} data-visible="false" aria-hidden="true">
-      <img src={pointerImg} alt="" className={styles.pointer} />
+      <img src={POINTER[theme]} alt="" className={styles.pointer} />
     </div>
   );
 }
