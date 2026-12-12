@@ -29,6 +29,10 @@ const DESIGNER = {
     { x: 165, y: 89, w: 169, h: 255 },
     { x: 340, y: 80, w: 157, h: 247 },
   ],
+  blush: [
+    { cx: 240, cy: 386, rx: 28, ry: 13 },
+    { cx: 426, cy: 380, rx: 26, ry: 13 },
+  ],
 } as const;
 const DEVELOPER = {
   size: { width: 693, height: 834 },
@@ -39,6 +43,10 @@ const DEVELOPER = {
   eyes: [
     { x: 177, y: 122, w: 184, h: 145 },
     { x: 383, y: 103, w: 180, h: 142 },
+  ],
+  blush: [
+    { cx: 272, cy: 352, rx: 34, ry: 15 },
+    { cx: 478, cy: 346, rx: 34, ry: 15 },
   ],
 } as const;
 
@@ -130,6 +138,7 @@ export function DesignerPage() {
           box={{ x: 126, y: 836, w: 358 }}
           pupils={[...DESIGNER.pupils]}
           eyes={[...DESIGNER.eyes]}
+          blush={[...DESIGNER.blush]}
           eyeWhite={EYE_WHITE}
           pupilColour="#000"
         />
@@ -148,8 +157,7 @@ export function DesignerPage() {
           </p>
           <p>
             Most of my time is spent somewhere between writing code, breaking things, fixing them,
-            and wondering if there’s a better way to build it. I work across the stack, from
-            interfaces and APIs to databases, infrastructure and everything in between.
+            and wondering if there’s a better way to build it.
           </p>
           <p>
             I like my projects to have a reason to exist.{' '}
@@ -208,6 +216,7 @@ export function DesignerPage() {
           box={{ x: 746, y: 2236 + DEV_SHIFT, w: 389 }}
           pupils={[...DEVELOPER.pupils]}
           eyes={[...DEVELOPER.eyes]}
+          blush={[...DEVELOPER.blush]}
           eyeWhite={EYE_WHITE}
           pupilColour="#221f20"
         />

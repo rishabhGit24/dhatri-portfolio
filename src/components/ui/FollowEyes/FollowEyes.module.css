@@ -1,6 +1,20 @@
 .wrap {
-  pointer-events: none;
   user-select: none;
+}
+
+svg.layer {
+  pointer-events: none;
+}
+
+/* Same blush as the home page girl, while the drawing is hovered. */
+.blush {
+  fill: #ff7d98;
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+
+.wrap:hover .blush {
+  opacity: 0.75;
 }
 
 .layer {

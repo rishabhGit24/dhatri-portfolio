@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useId, useRef } from 'react';
 
 import { usePointer } from '@/hooks/usePointer';
 import { boxStyle } from '@/lib/units';
@@ -6,6 +6,14 @@ import styles from './FollowEyes.module.css';
 
 export interface Pupil {
   /** Rest position and radii, in the image's own px. */
+  cx: number;
+  cy: number;
+  rx: number;
+  ry: number;
+}
+
+export interface Cheek {
+  /** Blush centre and radii, in the image's own px. */
   cx: number;
   cy: number;
   rx: number;
@@ -32,6 +40,8 @@ interface FollowEyesProps {
   eyeWhite: string;
   /** Pupil ink, as drawn. */
   pupilColour: string;
+  /** Cheeks that blush while the drawing is hovered (like the home page girl). */
+  blush?: Cheek[];
   /** How far the pupils may travel, as a share of the room left in each eye. */
   reach?: { x: number; y: number };
 }
@@ -49,9 +59,11 @@ export function FollowEyes({
   eyes,
   eyeWhite,
   pupilColour,
+  blush,
   reach = { x: 0.55, y: 0.4 },
 }: FollowEyesProps) {
   const svgRef = useRef<SVGSVGElement>(null);
+  const blurId = `blush-blur-${useId().replace(/:/g, '')}`;
   const dots = useRef<(SVGEllipseElement | null)[]>([]);
 
   usePointer(({ x, y }) => {
@@ -105,6 +117,24 @@ export function FollowEyes({
         ))}
       </svg>
       <img className={styles.layer} src={src} alt={alt} draggable={false} />
+      {blush && (
+        <svg
+          className={styles.layer}
+          viewBox={`0 0 ${size.width} ${size.height}`}
+          aria-hidden="true"
+        >
+          <defs>
+            <filter id={blurId} x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation={size.width / 90} />
+            </filter>
+          </defs>
+          <g className={styles.blush} filter={`url(#${blurId})`}>
+            {blush.map((c, i) => (
+              <ellipse key={i} cx={c.cx} cy={c.cy} rx={c.rx} ry={c.ry} />
+            ))}
+          </g>
+        </svg>
+      )}
     </div>
   );
 }
