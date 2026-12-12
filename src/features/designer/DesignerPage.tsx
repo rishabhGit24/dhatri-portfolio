@@ -215,8 +215,8 @@ export function DesignerPage() {
           <p>
             I build things. Sometimes they’re applications, sometimes they’re systems that talk to
             other systems, and sometimes they’re ideas that probably started a little too
-            ambitiously. I’m a software engineer by profession, but I’ve always been more interested
-            in what technology can actually do than just how it works.
+            ambitiously. I’ve always been more interested in what technology can actually do than
+            just how it works.
           </p>
           <p>
             Most of my time is spent somewhere between writing code, breaking things, fixing them,
@@ -261,10 +261,10 @@ export function DesignerPage() {
             <a className={styles.link} href="#dhatri" onClick={dhatri.onClick}>
               Dhatri
             </a>{' '}
-            drew every wobbly line; my job was to make a browser respect them. That meant tracing
-            her handwriting into vectors, teaching eyes to follow your cursor, and a long
-            negotiation with a pair of boots that kept getting cut off. Every line is hers. Any bugs
-            are mine.
+            drew every perfect line; my job was to make a browser respect that and make them come
+            alive. That meant tracing her handwriting into vectors, teaching eyes to follow your
+            cursor, and a long negotiation with a pair of boots that kept getting cut off. Every
+            line is hers. Any bugs are mine.
           </p>
           <p>
             I have a thing for well-made suits, elegant watches, ambitious ideas and the occasional
