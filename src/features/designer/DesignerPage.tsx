@@ -16,7 +16,7 @@ const EYE_WHITE = '#f6f4ee';
 const RISHABH_GITHUB = 'https://github.com/rishabhGit24';
 const RISHABH_LINKEDIN = 'https://www.linkedin.com/in/rishabh-bharadwaj-r/';
 /** Rishabh's intro is longer than the design's placeholder: his arrow and drawing sit this much lower, and the card grows with them. */
-const DEV_SHIFT = 80;
+const DEV_SHIFT = 110;
 
 /* Character drawings (tools/figma-export/extract_page_characters.py): own px, see-through eyes. */
 const DESIGNER = {
@@ -137,7 +137,7 @@ export function DesignerPage() {
 
       <section aria-labelledby="developer-title">
         <h2 id="developer-title" className={styles.title} data-who="developer">
-          Rishabh. Between coding and dreaming
+          Rishabh. Between code and dreams
         </h2>
         <div className={styles.text} data-col="left" data-who="developer">
           <p>

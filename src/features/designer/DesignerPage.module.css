@@ -51,7 +51,7 @@
 
 /* Rishabh's intro wraps on its own (no hand-set line breaks), in columns as wide as Dhatri's. */
 .text[data-who='developer'] {
-  top: calc(1422 * var(--u));
+  top: calc(1452 * var(--u)); /* a little more room under his title */
   width: calc(560 * var(--u));
   white-space: normal;
 }
