@@ -59,7 +59,7 @@ const place = (word: Word, dy = 0) => {
  */
 const DD_LINES = [
   { word: menuWords.designer, x: 0, y: 0 },
-  { word: menuWords.and, x: 6, y: 81 },
+  { word: menuWords.and, x: 89, y: 81 }, // centred under "si" of Designer, over "el" of Developer
   { word: menuWords.developer, x: 0, y: 163.3 },
 ] as const;
 /** Block position: Music's left edge, Designer's baseline 118 below Music's; underlined under "Developer". */
