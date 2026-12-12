@@ -53,29 +53,16 @@ const place = (word: Word, dy = 0) => {
   return boxStyle({ x: l.x, y: l.y + dy, w: l.w, h: l.h }, { ['--base' as string]: u(l.base) });
 };
 
-/**
- * "Designer & Developer", one word under the other, below Music (same hand, from the page heading).
- * Each line: the word, its left offset and top inside the block (design px).
- */
-const DD_LINES = [
-  { word: menuWords.designer, x: 0, y: 0 },
-  { word: menuWords.and, x: 89, y: 81 }, // centred under "si" of Designer, over "el" of Developer
-  { word: menuWords.developer, x: 0, y: 163.3 },
-] as const;
-/** Block position: Music's left edge, Designer's baseline 118 below Music's; underlined under "Developer". */
-const DD = { x: 876, y: 822, w: 222, h: 221.3, base: 221.3 };
-/** The page heading's pen is a touch finer than the menu's. */
-const DD_STROKE = 0.6;
+/** "Design & Dev" (its own lettering): next row under Music, same left edge and row spacing as About to Music. */
+const DD = { x: 876, y: 890 - menuWords.designDev.base, w: menuWords.designDev.w, h: menuWords.designDev.h };
 
-function DesignerDeveloper() {
+function DesignDev() {
+  const word = menuWords.designDev;
   return (
-    <span className={styles.stack} aria-hidden="true">
-      {DD_LINES.map(({ word, x, y }, i) => (
-        <svg key={i} viewBox={`0 0 ${word.w} ${word.h}`} style={boxStyle({ x, y, w: word.w, h: word.h })}>
-          <path d={word.d} fill="currentColor" stroke="currentColor" strokeWidth={DD_STROKE} strokeLinejoin="round" />
-        </svg>
-      ))}
-    </span>
+    <svg viewBox={`0 0 ${word.w} ${word.h}`} width={u(word.w)} height={u(word.h)} aria-hidden="true" overflow="visible">
+      {/* a touch of stroke brings its pen up to the weight of the other menu words */}
+      <path d={word.d} fill="currentColor" stroke="currentColor" strokeWidth={2} strokeLinejoin="round" />
+    </svg>
   );
 }
 
@@ -202,11 +189,11 @@ export function MenuOverlay() {
               <Link
                 to="/designer-developer"
                 className={styles.link}
-                style={boxStyle({ ...DD, y: DD.y + rightShift }, { ['--base' as string]: u(DD.base) })}
+                style={boxStyle({ ...DD, y: DD.y + rightShift }, { ['--base' as string]: u(menuWords.designDev.base) })}
                 aria-current={ddCurrent ? 'page' : undefined}
               >
-                <span className="sr-only">Designer &amp; Developer</span>
-                <DesignerDeveloper />
+                <span className="sr-only">Design &amp; Dev</span>
+                <DesignDev />
                 {ddCurrent && <Underline />}
               </Link>
             </li>

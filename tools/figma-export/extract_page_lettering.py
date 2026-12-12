@@ -7,8 +7,7 @@ The lettering, the pencil and the arrows are traced to filled outlines, like the
 (extract_menu_lettering.py): both screenshots of a page are sampled on a design-px grid,
 aligned, averaged, blurred a little, and the 50% contour becomes smooth cubic paths.
 
-The menu's "Designer & Developer" words are the same handwriting, taken from the
-designer heading ("Develober's" is how her p looks; the 's is dropped).
+The menu item "Design & Dev" is traced from its own lettering, design/pages/menu-design-dev.png.
 
 Run from the project root:  python tools/figma-export/extract_page_lettering.py
 """
@@ -137,22 +136,20 @@ for name, box in ARROW_BOXES.items():
     cs = outline(img, box, 2.5, sigma=1.1, minarea=40)
     pieces[name] = piece(cs)
 
-# Menu words from the heading lettering (scaled to the menu's "Music" size).
-words = {
-    "designer": [c for c in hc if not is_pencil(c) and cx(c) < 636],
-    "and": [c for c in hc if 636 <= cx(c) < 705],
-    "developer": [c for c in hc if 705 <= cx(c) < 965],  # without the 's
-}
-for name, cs in words.items():
-    print(name, len(cs), [round(cx(c)) for c in cs])
-MENU_K = 0.9
-menu = {}
-for name, cs in words.items():
-    p = piece(cs, MENU_K)
-    first = min(cx(c) for c in cs)
-    lead = [c for c in cs if cx(c) < first + 20]  # the first letter (D, or the & itself)
-    p["base"] = (max(c[:, 0].max() for c in lead) + 1 - p["y"]) * MENU_K
-    menu[name] = p
+# Menu item "Design & Dev": its own lettering (design/pages/menu-design-dev.png, cream on the night
+# background), scaled so its D is as tall as the menu's "Music" M (cap ~55 design px).
+dd_src = np.asarray(Image.open(DESIGN / "menu-design-dev.png").convert("L")).astype(float)
+dd_ink = np.clip((dd_src - np.percentile(dd_src, 5)) / (np.percentile(dd_src, 99.8) - np.percentile(dd_src, 5)), 0, 1)
+DD_BOX = (0, 0, dd_src.shape[1], dd_src.shape[0])
+dd = outline(dd_ink, DD_BOX, 1.0, sigma=1.0, minarea=20)
+dx0 = min(c[:, 1].min() for c in dd)
+d_letter = [c for c in dd if c[:, 1].mean() < dx0 + 90]  # the D
+D_H = max(c[:, 0].max() for c in d_letter) - min(c[:, 0].min() for c in d_letter)
+MENU_K = 55 / D_H
+p = piece(dd, MENU_K)
+p["base"] = (max(c[:, 0].max() for c in d_letter) + 1 - p["y"]) * MENU_K
+menu = {"designDev": p}
+print("design & dev: scale %.3f" % MENU_K, {k: round(v, 1) for k, v in p.items() if k != "d"})
 
 lines = [
     "/* Hand-drawn pieces of the About and Designer & Developer pages, traced from the design screenshots",
@@ -169,8 +166,8 @@ OUT.write_text("\n".join(lines) + "\n")
 print("wrote", OUT, sum(len(l) for l in lines) // 1024, "KiB")
 
 menu_lines = [
-    '/* "Designer & Developer" in her hand, from the Designer & Developer page heading',
-    " * (tools/figma-export/extract_page_lettering.py), scaled for the menu. Design px. */",
+    '/* The menu\'s "Design & Dev" lettering (design/pages/menu-design-dev.png), traced by',
+    " * tools/figma-export/extract_page_lettering.py and scaled for the menu. Design px. */",
     "export const menuWords = {",
 ]
 for name, p in menu.items():
