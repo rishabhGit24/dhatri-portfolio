@@ -12,6 +12,7 @@ import bootsMoss from '@/assets/home/boots-moss.webp';
 import dettolThumb from '@/assets/thumbs/dettol-home.jpg';
 import leapThumb from '@/assets/thumbs/leap-home.jpg';
 import oasisThumb from '@/assets/thumbs/oasis-home.jpg';
+import scalebridgeThumb from '@/assets/thumbs/scalebridge-home.jpg';
 import tanishqThumb from '@/assets/thumbs/tanishq-home.jpg';
 import { SiteCredit, SiteFooter } from '@/components/layout/SiteFooter/SiteFooter';
 import { SiteHeader } from '@/components/layout/SiteHeader/SiteHeader';
@@ -21,13 +22,15 @@ import type { ProjectSlug } from '@/content/catalog';
 import { boxStyle } from '@/lib/units';
 import { Girl } from './Girl';
 import { BOOTS_BOX } from './bootsBox';
-import { ART_BOX, HOME_SIZE, homeLayouts } from './layout';
+import { ART_BOX, HOME_SIZE, homeLayouts, scaleBridgeThread } from './layout';
+import { scaleBridgeString } from './scaleBridgeString';
 import styles from './HomePage.module.css';
 
 const ART: Record<Theme, string> = { grape: artGrape, jam: artJam, moss: artMoss };
 /** The art band stops at the girl's ankles; the soles of her boots continue below it. */
 const BOOTS: Record<Theme, string> = { grape: bootsGrape, jam: bootsJam, moss: bootsMoss };
 const THUMBS: Partial<Record<ProjectSlug, string>> = {
+  scalebridge: scalebridgeThumb,
   oasis: oasisThumb,
   tanishq: tanishqThumb,
   dettol: dettolThumb,
@@ -58,6 +61,7 @@ function useFitScale() {
 export function HomePage() {
   const { theme } = useSettings();
   const layout = homeLayouts[theme];
+  const thread = scaleBridgeThread[theme];
   const scale = useFitScale();
 
   useEffect(() => {
@@ -78,6 +82,22 @@ export function HomePage() {
           <h1 className="sr-only">deeeee. — portfolio of Dhatri N Prasad</h1>
           <img className={styles.art} src={ART[theme]} alt="" style={boxStyle(ART_BOX)} draggable={false} />
           <img className={styles.art} src={BOOTS[theme]} alt="" style={boxStyle(BOOTS_BOX[theme])} draggable={false} />
+          <svg
+            className={styles.art}
+            style={boxStyle({ x: 0, y: 0, w: HOME_SIZE.width, h: HOME_SIZE.height })}
+            viewBox={`0 0 ${HOME_SIZE.width} ${HOME_SIZE.height}`}
+            aria-hidden="true"
+          >
+            <path
+              d={scaleBridgeString}
+              transform={`translate(${thread.shift.join(' ')})`}
+              fill="none"
+              stroke={thread.colour}
+              strokeWidth={5.8}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
           <Girl layout={layout} />
           <ul className={styles.tiles} aria-label="Featured work">
             {layout.tiles.map(({ slug, rect, label }) => {
