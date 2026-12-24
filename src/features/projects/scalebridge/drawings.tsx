@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react';
+
 import type { Box } from '@/lib/units';
 import { boxStyle } from '@/lib/units';
 import styles from './ScaleBridgePage.module.css';
@@ -16,7 +18,8 @@ export function LogoMark({ box }: { box: Box }) {
   const at = (x: number, y0: number, m: number) => `${x} ${(y0 + m * (x - 240)).toFixed(2)}`;
   return (
     <svg
-      className={styles.overflow}
+      className={`${styles.overflow} ${styles.logo}`}
+      data-cursor="hover"
       style={boxStyle(box)}
       viewBox="0 0 505.4 153.4"
       role="img"
@@ -28,11 +31,13 @@ export function LogoMark({ box }: { box: Box }) {
       <rect width="505.4" height="153.4" rx="45" />
       <g clipPath="url(#sb-logo)">
         <path d="M141.4 0L150.6 0L22 153.1L17 149.5L20.2 144.4Z" fill={PURPLE} />
-        {cables.map(([top, bottom, m]) => (
+        {cables.map(([top, bottom, m], i) => (
           <path
             key={m}
             d={`M${at(142.7, top, m)}L${at(520, top, m)}L${at(520, bottom, m)}L${at(142.7, bottom, m)}Z`}
             fill="#fff"
+            className={styles.cable}
+            style={{ '--i': i } as CSSProperties}
           />
         ))}
       </g>
@@ -73,14 +78,71 @@ const LOOPS: [number, number][][] = [
 export function Ellipses() {
   return (
     <svg className={styles.loops} viewBox="42.5 962.4 587.9 152" aria-hidden="true">
-      {LOOPS.map((l) => (
-        <path key={l[0][0]} d={curve(l)} />
+      {LOOPS.map((l, i) => (
+        <path key={l[0][0]} d={curve(l)} pathLength={1} style={{ '--i': i } as CSSProperties} />
       ))}
     </svg>
   );
 }
 
-/** The four brand illustrations, in the design screenshot's px (origin: card left, part top). */
+interface Diagram {
+  /** Hover area: x, y, width, height. */
+  area: [number, number, number, number];
+  /** Drawn one after another on hover: circles as [cx, cy, r], lines as path data. */
+  strokes: { shape: [number, number, number] | string; width: number }[];
+  /** The purple circle, which pops in last. */
+  point: [number, number, number];
+}
+
+const DIAGRAMS: Diagram[] = [
+  {
+    area: [75, 315, 325, 116],
+    strokes: [
+      { shape: [131.9, 372.6, 51], width: 1.5 },
+      { shape: 'M193.3 374.7H316', width: 0.8 },
+    ],
+    point: [359.6, 375.3, 30.4],
+  },
+  {
+    area: [112, 545, 268, 268],
+    strokes: [
+      { shape: [247.9, 568.6, 15.4], width: 1.5 },
+      { shape: 'M246.6 591V639.4', width: 0.8 },
+      { shape: [355.6, 679.8, 15.4], width: 1.5 },
+      { shape: 'M334 681.8H286', width: 0.8 },
+      { shape: [247.6, 789.4, 15.4], width: 1.5 },
+      { shape: 'M246.6 767.6V719', width: 0.8 },
+      { shape: [136.2, 681.4, 15.4], width: 1.5 },
+      { shape: 'M157 681.3H205', width: 0.8 },
+    ],
+    point: [247, 680, 27],
+  },
+  {
+    area: [76, 930, 328, 110],
+    strokes: [
+      { shape: [100.8, 955.3, 16.4], width: 1.15 },
+      { shape: 'M115 969.2L169.6 1006.8', width: 0.8 },
+      { shape: [188, 1016.2, 16.4], width: 1.15 },
+      { shape: 'M208 1010.6L249 986.8', width: 0.8 },
+      { shape: [267.2, 976.2, 16.4], width: 1.15 },
+      { shape: 'M290 974.4H358.6', width: 0.8 },
+    ],
+    point: [379, 973.3, 16.4],
+  },
+  {
+    area: [142, 1158, 196, 258],
+    strokes: [
+      { shape: 'M208 1230A60.3 59 0 0 1 208 1348', width: 1.9 },
+      { shape: 'M210.6 1167A119 119.9 0 0 1 209.4 1406.8', width: 1.15 },
+    ],
+    point: [188.7, 1290, 38.6],
+  },
+];
+
+/**
+ * The four brand illustrations, in the design screenshot's px (origin: card left, part top).
+ * Hovering one draws it again, line by line, ending on its purple circle.
+ */
 export function BrandDiagrams() {
   return (
     <svg
@@ -89,29 +151,34 @@ export function BrandDiagrams() {
       role="img"
       aria-label="Four brand diagrams made of circles and lines, each with one purple circle"
     >
-      <g fill="none" stroke="#231f20" strokeWidth="1.5">
-        <circle cx="131.9" cy="372.6" r="51" />
-        <circle cx="247.9" cy="568.6" r="15.4" />
-        <circle cx="136.2" cy="681.4" r="15.4" />
-        <circle cx="355.6" cy="679.8" r="15.4" />
-        <circle cx="247.6" cy="789.4" r="15.4" />
-        <path d="M208 1230A60.3 59 0 0 1 208 1348" strokeWidth="1.9" />
-      </g>
-      <g fill="none" stroke="#231f20" strokeWidth="1.15">
-        <circle cx="100.8" cy="955.3" r="16.4" />
-        <circle cx="188" cy="1016.2" r="16.4" />
-        <circle cx="267.2" cy="976.2" r="16.4" />
-        <path d="M210.6 1167A119 119.9 0 0 1 209.4 1406.8" />
-      </g>
-      <g fill="none" stroke="#231f20" strokeWidth="0.8">
-        <path d="M193.3 374.7H316M246.6 591V639.4M246.6 719V767.6M157 681.3H205M286 681.8H334M115 969.2L169.6 1006.8M208 1010.6L249 986.8M290 974.4H358.6" />
-      </g>
-      <g fill={PURPLE}>
-        <circle cx="359.6" cy="375.3" r="30.4" />
-        <circle cx="247" cy="680" r="27" />
-        <circle cx="379" cy="973.3" r="16.4" />
-        <circle cx="188.7" cy="1290" r="38.6" />
-      </g>
+      {DIAGRAMS.map(({ area: [x, y, width, height], strokes, point: [cx, cy, r] }) => (
+        <g
+          key={y}
+          className={styles.diagram}
+          style={
+            { '--step': `${900 / strokes.length}ms`, '--count': strokes.length } as CSSProperties
+          }
+          data-cursor="hover"
+        >
+          <rect x={x} y={y} width={width} height={height} fill="transparent" />
+          <g fill="none" stroke="#231f20">
+            {strokes.map(({ shape, width: strokeWidth }, i) => {
+              const common = {
+                strokeWidth,
+                pathLength: 1,
+                className: styles.stroke,
+                style: { '--i': i } as CSSProperties,
+              };
+              return typeof shape === 'string' ? (
+                <path key={i} d={shape} {...common} />
+              ) : (
+                <circle key={i} cx={shape[0]} cy={shape[1]} r={shape[2]} {...common} />
+              );
+            })}
+          </g>
+          <circle className={styles.point} cx={cx} cy={cy} r={r} fill={PURPLE} />
+        </g>
+      ))}
     </svg>
   );
 }
