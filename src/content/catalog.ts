@@ -22,8 +22,10 @@ export const categoryOrder: CategoryId[] = ['branding', 'illustrations', 'advert
 
 export type ProjectSlug =
   | 'oasis'
+  | 'scalebridge'
   | 'leap'
   | 'memento-mori'
+  | 'welcome-to-the-jungle'
   | 'tanishq'
   | 'dettol'
   | 'people'
@@ -50,8 +52,15 @@ const project = (slug: ProjectSlug, category: CategoryId, title: string, label: 
 
 export const projects: Record<ProjectSlug, Project> = {
   oasis: project('oasis', 'branding', 'Oasis - Plant parenthood', 'Oasis [Branding]'),
+  scalebridge: project('scalebridge', 'branding', 'ScaleBridge', 'ScaleBridge [Logo & Branding]'),
   leap: project('leap', 'illustrations', 'Leap kindergarten report cards', 'Leap Kindergarten Report card Design'),
   'memento-mori': project('memento-mori', 'illustrations', 'Memento mori, with fish', 'Memento mori, with fish'),
+  'welcome-to-the-jungle': project(
+    'welcome-to-the-jungle',
+    'illustrations',
+    'Welcome to the jungle, Dad',
+    'Welcome to the jungle, Dad',
+  ),
   tanishq: project('tanishq', 'advertising', 'Tanishq ad concept', 'Tanishq Ad Concept'),
   dettol: project('dettol', 'advertising', 'Dettol spec Campaign', 'Dettol Spec Campaign'),
   people: project('people', 'experimental', 'People, mostly [and a cat]', 'People, mostly [and a cat]'),
