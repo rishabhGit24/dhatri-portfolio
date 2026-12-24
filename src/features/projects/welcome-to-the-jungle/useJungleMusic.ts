@@ -4,7 +4,7 @@ import { soundContext, unlockSound } from '@/lib/sound';
 import { jungleTrack, loadPreview } from './music';
 
 /** Seconds on the page before the music comes in. */
-const DELAY = 10;
+const DELAY = 5;
 const FADE_IN = 3;
 /** The preview is exactly 30 s, so the fade-out is its last seconds. */
 const FADE_OUT = 4;
