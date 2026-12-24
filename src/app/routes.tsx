@@ -12,8 +12,16 @@ const IllustrationsPage = page(() => import('@/features/overview/CategoryPages')
 const AdvertisingPage = page(() => import('@/features/overview/CategoryPages'), 'AdvertisingPage');
 const ExperimentalPage = page(() => import('@/features/overview/CategoryPages'), 'ExperimentalPage');
 const OasisPage = page(() => import('@/features/projects/oasis/OasisPage'), 'OasisPage');
+const ScaleBridgePage = page(
+  () => import('@/features/projects/scalebridge/ScaleBridgePage'),
+  'ScaleBridgePage',
+);
 const LeapPage = page(() => import('@/features/projects/leap/LeapPage'), 'LeapPage');
 const MementoPage = page(() => import('@/features/projects/memento-mori/MementoPage'), 'MementoPage');
+const JunglePage = page(
+  () => import('@/features/projects/welcome-to-the-jungle/JunglePage'),
+  'JunglePage',
+);
 const TanishqPage = page(() => import('@/features/projects/tanishq/TanishqPage'), 'TanishqPage');
 const DettolPage = page(() => import('@/features/projects/dettol/DettolPage'), 'DettolPage');
 const PeoplePage = page(() => import('@/features/projects/people/PeoplePage'), 'PeoplePage');
@@ -32,9 +40,11 @@ export const routes: RouteObject[] = [
   { path: '/', element: <HomePage /> },
   { path: '/branding', element: <BrandingPage /> },
   { path: '/branding/oasis', element: <OasisPage /> },
+  { path: '/branding/scalebridge', element: <ScaleBridgePage /> },
   { path: '/illustrations', element: <IllustrationsPage /> },
   { path: '/illustrations/leap', element: <LeapPage /> },
   { path: '/illustrations/memento-mori', element: <MementoPage /> },
+  { path: '/illustrations/welcome-to-the-jungle', element: <JunglePage /> },
   { path: '/advertising', element: <AdvertisingPage /> },
   { path: '/advertising/tanishq', element: <TanishqPage /> },
   { path: '/advertising/dettol', element: <DettolPage /> },
