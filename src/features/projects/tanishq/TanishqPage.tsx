@@ -6,6 +6,7 @@ import { images, size, slices } from '@/assets/projects/tanishq/manifest';
 import TitleSticker from '@/assets/projects/tanishq/title.svg?react';
 import { categories, projects } from '@/content/catalog';
 import { boxStyle } from '@/lib/units';
+import { Explorations } from './Explorations';
 import styles from './TanishqPage.module.css';
 
 const project = projects.tanishq;
@@ -41,11 +42,6 @@ export function TanishqPage() {
                 story to banner without losing its balance.
               </p>
               <h2>Jewellery used</h2>
-              <h2>Rough sketches</h2>
-              <p>
-                Annotated layouts: a Tata product, logo, header, CTA, sage silk or rocky moss
-                backdrop, jewellery, offers.
-              </p>
               <h2>Final creatives</h2>
             </>
           }
@@ -66,6 +62,7 @@ export function TanishqPage() {
           {arrows.map((arrow) => (
             <Sprite key={arrow.src} sprite={arrow} />
           ))}
+          <Explorations />
         </Artboard>
       </ProjectCard>
     </ProjectLayout>
