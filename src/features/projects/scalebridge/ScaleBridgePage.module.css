@@ -1,0 +1,149 @@
+/* Placed from the design (card-local design px). */
+.stage {
+  position: relative;
+  display: flow-root; /* keep the card's top margin inside, so the sticker can be placed from the top */
+  width: calc(1440 * var(--u));
+}
+
+.text {
+  position: absolute;
+  margin: 0;
+  color: #000;
+  font-family: var(--font-body);
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.text strong,
+.text[data-bold] {
+  font-weight: 700;
+}
+
+.text[data-center] {
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+/* The hero looks like the top sheet of a stack: three outlines with the card's own corners. */
+.sheet {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  border: calc(2 * var(--u)) solid #000;
+  border-top: 0;
+  border-radius: 0 0 var(--card-radius) var(--card-radius);
+}
+
+.dot {
+  border-radius: 50%;
+}
+
+.dot[data-tone='black'],
+.value[data-tone='black'] {
+  background: #000;
+}
+
+.dot[data-tone='purple'],
+.value[data-tone='purple'] {
+  background: #744b9e;
+}
+
+.dot[data-tone='white'] {
+  border: calc(1.2 * var(--u)) solid #000;
+}
+
+.concept {
+  background: #000;
+}
+
+.concept .text {
+  color: #fff;
+}
+
+.loops {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.loops path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.6;
+  stroke-linecap: round;
+}
+
+.logoWord {
+  transform: scale(0.983);
+  transform-origin: 0 0;
+}
+
+.part {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+
+.value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: calc(40 * var(--u));
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: calc(20.6 * var(--u));
+}
+
+/* Both words are left-aligned columns, as in the design. */
+.value span:last-child {
+  width: calc(125 * var(--u));
+}
+
+.value[data-tone='white'] {
+  color: #000;
+  background: #fff;
+  border: calc(1.6 * var(--u)) solid #231f20;
+}
+
+.arrow {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.overflow {
+  overflow: visible;
+}
+
+.photo {
+  user-select: none;
+}
+
+.diagrams {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(1279 * var(--u));
+  height: calc(3198.6 * var(--u));
+}
+
+.sticker {
+  z-index: 3;
+  margin: 0;
+  pointer-events: none;
+}
+
+.sticker svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.stickerFill {
+  fill: var(--c-bubble);
+  transition: fill 300ms ease;
+}
