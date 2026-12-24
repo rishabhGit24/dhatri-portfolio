@@ -29,8 +29,8 @@ const tracks = {
   },
 } satisfies Record<string, Track>;
 
-/** The song that plays. To try the other one: tracks.yesterdays */
-export const jungleTrack: Track = tracks.fourteenYears;
+/** The song that plays. To try the other one: tracks.fourteenYears */
+export const jungleTrack: Track = tracks.yesterdays;
 
 async function download(url: string, signal: AbortSignal): Promise<ArrayBuffer> {
   const res = await fetch(url, { signal });
